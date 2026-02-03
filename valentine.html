@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Ashmita ❤️</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Segoe UI,sans-serif;
+  overflow:hidden;
+}
+.card{
+  background:#fff;
+  padding:35px 45px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 15px 35px rgba(0,0,0,.25);
+  animation:pop 1.2s ease;
+  z-index:2;
+}
+h1{color:#e63946}
+h2{color:#555}
+.rose{font-size:64px;animation:float 2s infinite}
+.buttons{margin-top:22px}
+button{
+  padding:10px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  margin:5px;
+}
+#yes{background:#e63946;color:#fff}
+#no{background:#999;color:#fff;position:absolute}
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:hearts 5s linear infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes hearts{0%{transform:translateY(100vh);opacity:1}100%{transform:translateY(-10vh);opacity:0}}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <div class="rose">🌹</div>
+  <h2>Dear Ashmita</h2>
+  <h1>Will you be my Valentine? 💖</h1>
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">Yes 💕</button>
+    <button id="no" onmouseover="moveNo()">No 🙈</button>
+  </div>
+</div>
+
+<script>
+function yesClick(){
+  alert("Yayyy Ashmita! 🌹💘 You made my day ❤️");
+}
+function moveNo(){
+  const noBtn=document.getElementById("no");
+  noBtn.style.left=Math.random()*(innerWidth-100)+"px";
+  noBtn.style.top=Math.random()*(innerHeight-50)+"px";
+}
+for(let i=0;i<30;i++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
